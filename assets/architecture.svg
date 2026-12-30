@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 656" width="1280" height="656" role="img" aria-label="Architecture: ingest, resolve, price, decide, with a learning loop and operations layer"><title>Architecture: ingest, resolve, price, decide, with a learning loop and operations layer</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3b3c8"/></marker></defs>
+<rect width="1280" height="656" rx="20" fill="#0f1623"/>
+<text x="29" y="48" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#00a888" text-anchor="start" letter-spacing="2">LIVE PIPELINE</text>
+<rect x="29" y="66" width="286" height="226" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="49" y="100" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#338ced" text-anchor="start" letter-spacing="1.5">1  INGEST</text>
+<text x="49" y="134" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Async data collection</text>
+<text x="49" y="172" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">REST polling</text>
+<text x="49" y="202" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">gRPC-web / Protobuf streams</text>
+<text x="49" y="232" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">WebSocket feeds</text>
+<text x="49" y="262" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Adaptive rate-limited queue</text>
+<rect x="341" y="66" width="286" height="226" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="361" y="100" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#338ced" text-anchor="start" letter-spacing="1.5">2  RESOLVE</text>
+<text x="361" y="134" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Entity matching</text>
+<text x="361" y="172" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">One schema for all markets</text>
+<text x="361" y="202" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Fuzzy team-name matching</text>
+<text x="361" y="232" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Kick-off time windows</text>
+<text x="361" y="262" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Mirrored-fixture detection</text>
+<path d="M317.0 179.0 L338.0 179.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="653" y="66" width="286" height="226" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="673" y="100" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#338ced" text-anchor="start" letter-spacing="1.5">3  PRICE</text>
+<text x="673" y="134" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Fair probability</text>
+<text x="673" y="172" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Power-method de-vigging</text>
+<text x="673" y="202" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Leave-one-out consensus</text>
+<text x="673" y="232" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Logit-space blending</text>
+<text x="673" y="262" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Memoised root finding</text>
+<path d="M629.0 179.0 L650.0 179.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="965" y="66" width="286" height="226" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="985" y="100" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#338ced" text-anchor="start" letter-spacing="1.5">4  DECIDE</text>
+<text x="985" y="134" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Signal and sizing</text>
+<text x="985" y="172" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Expected value after tax</text>
+<text x="985" y="202" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Gradient-boosted rating</text>
+<text x="985" y="232" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Live price re-check</text>
+<text x="985" y="262" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Fractional Kelly stake</text>
+<path d="M941.0 179.0 L962.0 179.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="29" y="352" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#00a888" text-anchor="start" letter-spacing="2">LEARNING LOOP</text>
+<rect x="29" y="370" width="286" height="126" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="49" y="406" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Journal</text>
+<text x="49" y="440" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Every candidate stored</text>
+<text x="49" y="468" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">SQLite in WAL mode</text>
+<rect x="341" y="370" width="286" height="126" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="361" y="406" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Point-in-time features</text>
+<text x="361" y="440" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Market snapshots</text>
+<text x="361" y="468" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">No look-ahead</text>
+<path d="M317.0 433.0 L338.0 433.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="653" y="370" width="286" height="126" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="673" y="406" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Walk-forward training</text>
+<text x="673" y="440" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Cluster bootstrap</text>
+<text x="673" y="468" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Permutation control</text>
+<path d="M629.0 433.0 L650.0 433.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="965" y="370" width="286" height="126" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="985" y="406" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#eef3fa" text-anchor="start" letter-spacing="0">Champion / challenger</text>
+<text x="985" y="440" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Promoted only if better</text>
+<text x="985" y="468" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">on unseen matches</text>
+<path d="M941.0 433.0 L962.0 433.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1045.0 293.0 L1045.0 322.0 L235.0 322.0 L235.0 366.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1171.0 369.0 L1171.0 296.0" fill="none" stroke="#a3b3c8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="257" y="312" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">outcomes and closing prices</text>
+<text x="1159" y="346" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">new model</text>
+<text x="29" y="550" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#00a888" text-anchor="start" letter-spacing="2">OPERATIONS</text>
+<rect x="29" y="568" width="1222" height="62" rx="14" fill="#172133" stroke="#2b3a52"/>
+<text x="49" y="606" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#eef3fa" text-anchor="start" letter-spacing="0">Standby with auto-failover</text>
+<text x="361" y="606" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#eef3fa" text-anchor="start" letter-spacing="0">Daily off-site backups</text>
+<text x="673" y="606" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#eef3fa" text-anchor="start" letter-spacing="0">Independent watchdogs</text>
+<text x="985" y="606" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="500" fill="#eef3fa" text-anchor="start" letter-spacing="0">Checksummed releases</text>
+</svg>

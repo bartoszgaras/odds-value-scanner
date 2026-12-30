@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>odds-value-scanner: live demo</title>
+<meta name="description" content="Interactive demo of a pricing engine that finds mispriced sports markets.">
+<style>
+:root{--bg:#0f1623;--card:#172133;--line:#2b3a52;--ink:#eef3fa;--soft:#a3b3c8;--blue:#338ced;--teal:#00a888}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.06;letter-spacing:-.025em;max-width:17ch}h2{font-size:26px;letter-spacing:-.015em;margin:64px 0 8px}
+p{color:var(--soft);max-width:66ch}a{color:#7db8f5}code{font-family:Consolas,Menlo,monospace;color:var(--ink)}
+.stage{position:relative;height:clamp(300px,42vw,440px);margin:32px 0 14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}button{font:600 16px/1 inherit;font-family:inherit;color:#fff;background:#1f6fc4;border:0;border-radius:8px;padding:14px 20px;cursor:pointer}button:hover{background:#2a7dd6}button:focus-visible{outline:3px solid #7db8f5;outline-offset:3px}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.out div,.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.out span,.stat span{display:block;color:var(--soft);font-size:14px}.out b,.stat b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500;font-size:14px}th:first-child,td:first-child{text-align:left}
+.bar{position:relative;height:22px;min-width:150px}.bar i{position:absolute;top:10px;height:2px;background:var(--blue)}.bar b{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue)}.bar u{position:absolute;top:2px;width:3px;height:18px;margin-left:-1px;background:var(--ink)}
+.key{display:flex;gap:22px;font-size:14px;color:var(--soft);margin-top:14px}.key s{text-decoration:none;display:inline-block;vertical-align:middle;margin-right:8px}
+@media(max-width:760px){.out,.stat{grid-template-columns:repeat(2,minmax(0,1fr))}.hide{display:none}}
+</style>
+</head>
+<body><main>
+<h1>One price is out of line. Can you spot it first?</h1>
+<p style="margin-top:18px">Every bar is one bookmaker's price for the same outcome. The line is the fair price, computed in your browser from the other bookmakers with their margin removed. The engine flags the bar that breaks through it.</p>
+<div class="stage"><canvas id="c" role="img" aria-label="Bar chart of simulated bookmaker prices with the fair price as a line"></canvas></div>
+<div class="row"><button id="go">Simulate a new market</button><span style="color:var(--soft)">simulated data, same algorithm as <a href="https://github.com/bartoszgaras/odds-value-scanner/blob/main/odds_value/pricing.py">pricing.py</a></span></div>
+<div class="out" aria-live="polite"><div><span>fair price</span><b id="f"></b></div><div><span>best price</span><b id="b"></b></div><div><span>expected value</span><b id="e"></b></div><div><span>solver iterations</span><b id="k"></b></div></div>
+<h2>The production system right now</h2>
+<p>Exported automatically from the live system. Last refresh: <b id="d" style="color:var(--ink)"></b>.</p>
+<div class="stat" id="s"></div>
+<h2>Does the predicted edge hold up?</h2>
+<p>Logged bets on two-sided markets, grouped by the edge predicted at detection, compared with the return that followed (before tax, 90% confidence interval).</p>
+<div class="key"><span><s style="width:3px;height:16px;background:var(--ink)"></s>predicted</span><span><s style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></s>realised</span></div>
+<table><thead><tr><th>Predicted edge</th><th>Bets</th><th>Predicted</th><th>Realised</th><th style="width:36%"></th></tr></thead><tbody id="t"></tbody></table>
+<p style="margin-top:48px">Source code, architecture and validation protocol: <a href="https://github.com/bartoszgaras/odds-value-scanner">github.com/bartoszgaras/odds-value-scanner</a></p>
+</main>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ease=p=>1-Math.pow(1-p,4),clamp=v=>Math.min(1,Math.max(0,v)),gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+let steps=0;
+// Power-method margin removal: p_i = (1/odds_i)^k, k solved by bisection
+function devig(odds){const q=odds.map(o=>1/o);let lo=.2,hi=5;for(let i=0;i<100;i++){const k=(lo+hi)/2;if(k===lo||k===hi)break;steps++;q.reduce((s,x)=>s+x**k,0)>1?lo=k:hi=k}const p=q.map(x=>x**lo),t=p.reduce((a,b)=>a+b);return p.map(x=>x/t)}
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+let M,t0;
+function market(){steps=0;const n=9,p=.36+Math.random()*.26,slow=1+Math.floor(Math.random()*(n-2)),gap=.05+Math.random()*.06,q=[];
+ for(let i=0;i<n;i++){const x=Math.min(.9,Math.max(.1,p+gauss()*.006-(i===slow?gap:0))),m=1.045+Math.random()*.02;q.push([1/(x*m),1/((1-x)*m)])}
+ const ev=q.map((o,i)=>{const f=median(q.filter((_,j)=>j!==i).map(x=>devig(x)[0]));return{odds:o[0],fair:1/f,ev:o[0]*f-1}}),best=ev.reduce((a,b,i)=>b.ev>ev[a].ev?i:a,0);
+ M={ev,best,fair:ev[best].fair};t0=performance.now();$('f').textContent=M.fair.toFixed(2);$('b').textContent=ev[best].odds.toFixed(2);$('e').textContent=(ev[best].ev>=0?'+':'')+(ev[best].ev*100).toFixed(1)+'%';$('k').textContent=steps.toLocaleString('en-US');requestAnimationFrame(draw)}
+function draw(now){const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight,t=calm?9:(now-t0)/1000;if(cv.width!==W*d||cv.height!==H*d){cv.width=W*d;cv.height=H*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
+ const n=M.ev.length,o=M.ev.map(x=>x.odds),lo=Math.min(...o)-.22,hi=Math.max(...o)+.1,fl=H-64,Y=v=>fl-(v-lo)/(hi-lo)*(fl-54),st=(W-40)/n,bw=st*.62,dx=st*.16,dy=-st*.1;
+ const quad=(a,f)=>{c.beginPath();a.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=f;c.fill()},fg=(y,a,b)=>{const g=c.createLinearGradient(0,y,0,fl);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+ const bar=i=>{const hot=i===M.best,p=ease(clamp((t-(hot?1.1:.05+i*.05))/.8));if(!p&&!hot)return;const v=hot?M.fair-.04+(o[i]-M.fair+.04)*p:o[i],g=hot?ease(clamp((t-.05-i*.05)/.8)):p,y=fl-(fl-Y(v))*g,x=20+i*st+(st-bw)/2,on=hot&&p>0;
+  quad([[x+bw,y],[x+bw+dx,y+dy],[x+bw+dx,fl+dy],[x+bw,fl]],on?'#1b4f86':'#141c2b');quad([[x,y],[x+bw,y],[x+bw,fl],[x,fl]],on?fg(y,'#4fa3f7','#1f5fa8'):fg(y,'#3d4b63','#243047'));quad([[x,y],[x+dx,y+dy],[x+bw+dx,y+dy],[x+bw,y]],on?'#a9d3fb':'#5d6f8c');
+  c.globalAlpha=clamp((t-.6)/.4);c.fillStyle=on?'#eef3fa':'#a3b3c8';c.font=`${on?600:400} ${Math.max(12,Math.min(17,st*.2))}px Consolas,Menlo,monospace`;c.textAlign='center';c.fillText(o[i].toFixed(2),x+bw/2,fl+24);c.globalAlpha=1};
+ o.forEach((_,i)=>i!==M.best&&bar(i));const ly=Y(M.fair),lp=ease(clamp((t-.7)/.7));c.strokeStyle='#eef3fa';c.lineWidth=2;c.beginPath();c.moveTo(0,ly);c.lineTo(W*lp,ly);c.stroke();bar(M.best);
+ c.globalAlpha=clamp((t-1.2)/.4);c.fillStyle='#eef3fa';c.font='15px "Segoe UI",Arial,sans-serif';c.textAlign='left';const w=c.measureText('fair price '+M.fair.toFixed(2)).width+16;c.fillStyle='rgba(15,22,35,.86)';c.fillRect(8,ly-28,w,22);c.fillStyle='#eef3fa';c.fillText('fair price '+M.fair.toFixed(2),16,ly-12);c.globalAlpha=1;if(t<2.6)requestAnimationFrame(draw)}
+$('go').onclick=market;addEventListener('resize',()=>{t0=performance.now()-9e3;requestAnimationFrame(draw)});market();
+fetch('metrics.json').then(r=>r.json()).then(m=>{const pc=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%';
+ $('d').textContent=new Date(m.generated+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ $('s').innerHTML=[['live sources',m.sources],['price changes stored',(Math.floor(m.price_changes/1e5)/10).toFixed(1)+'M'],['bets logged',Math.floor(m.bets_logged/1000)+'K'],['automated checks',(Math.floor(m.checks/100)*100).toLocaleString('en-US')+'+']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ const g=m.calibration,lo=Math.min(...g.map(x=>Math.min(x.low,x.predicted))),hi=Math.max(...g.map(x=>x.high)),X=v=>(v-lo)/(hi-lo)*100;
+ $('t').innerHTML=g.map((x,i)=>`<tr><td>${['below 0%','0 to 3%','3 to 7%','7 to 13%','13 to 20%','over 20%'][i]}</td><td>${x.bets.toLocaleString('en-US')}</td><td>${pc(x.predicted)}</td><td>${pc(x.realised)}</td><td><div class="bar" title="90% interval ${pc(x.low)} to ${pc(x.high)}"><i style="left:${X(x.low)}%;width:${X(x.high)-X(x.low)}%"></i><u style="left:${X(x.predicted)}%"></u><b style="left:${X(x.realised)}%"></b></div></td></tr>`).join('')}).catch(()=>{document.querySelectorAll('h2,h2~*').forEach((e,i,a)=>{if(i<a.length-1)e.remove()})});
+</script></body></html>
