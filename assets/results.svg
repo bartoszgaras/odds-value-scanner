@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Predicted edge against realised return in six groups; the machine learning rating reaches AUC 0.734 against 0.615"><title>Predicted edge against realised return in six groups; the machine learning rating reaches AUC 0.734 against 0.615</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3b3c8"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-label="Predicted edge against realised return in six groups; the machine learning rating reaches AUC 0.726 against 0.608"><title>Predicted edge against realised return in six groups; the machine learning rating reaches AUC 0.726 against 0.608</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3b3c8"/></marker></defs>
 <rect width="1280" height="540" rx="20" fill="#0f1623"/>
 <text x="40" y="52" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">Predicted edge tracks realised return</text>
-<text x="40" y="82" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Return before tax, 22,915 logged bets on two-sided markets, 90% CI</text>
+<text x="40" y="82" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">Return before tax, 23,331 logged bets on two-sided markets, 90% CI</text>
 <path d="M48 112h0M48 104v16" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="64" y="118" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">predicted</text>
 <path d="M172.0 112.0 L212.0 112.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
@@ -26,35 +26,35 @@
 <path d="M806.0 164V470" stroke="#243047" stroke-width="1"/>
 <text x="806" y="496" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="middle" letter-spacing="0">+60%</text>
 <text x="40" y="196" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">below 0%</text>
-<text x="248" y="196" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">4,896</text>
-<path d="M289.1 190.0 L354.9 190.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="321.9" cy="190" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<text x="248" y="196" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">4,988</text>
+<path d="M287.3 190.0 L352.8 190.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="320.8" cy="190" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
 <path d="M323.7 177v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="246" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">0 to 3%</text>
-<text x="248" y="246" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">6,202</text>
-<path d="M330.4 240.0 L381.7 240.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="354.6" cy="240" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<text x="248" y="246" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">6,321</text>
+<path d="M332.1 240.0 L383.2 240.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="357.3" cy="240" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
 <path d="M351.6 227v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="296" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">3 to 7%</text>
-<text x="248" y="296" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">7,203</text>
-<path d="M347.0 290.0 L392.4 290.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="369.9" cy="290" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<text x="248" y="296" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">7,335</text>
+<path d="M344.1 290.0 L390.4 290.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="367.0" cy="290" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
 <path d="M377.2 277v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="346" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">7 to 13%</text>
-<text x="248" y="346" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">3,696</text>
-<path d="M382.7 340.0 L457.2 340.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="420.0" cy="340" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<text x="248" y="346" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">3,764</text>
+<path d="M382.7 340.0 L456.9 340.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="419.2" cy="340" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
 <path d="M409.1 327v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="396" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">13 to 20%</text>
-<text x="248" y="396" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">639</text>
-<path d="M377.2 390.0 L556.8 390.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="468.4" cy="390" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
-<path d="M460.8 377v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
+<text x="248" y="396" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">643</text>
+<path d="M371.7 390.0 L550.9 390.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="461.2" cy="390" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<path d="M460.7 377v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="446" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">over 20%</text>
-<text x="248" y="446" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">279</text>
-<path d="M392.7 440.0 L756.8 440.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="574.5" cy="440" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
-<path d="M602.2 427v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
+<text x="248" y="446" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="end" letter-spacing="0">280</text>
+<path d="M397.4 440.0 L772.3 440.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="575.7" cy="440" r="7.5" fill="#338ced" stroke="#0f1623" stroke-width="2"/>
+<path d="M602.0 427v26" stroke="#eef3fa" stroke-width="4" stroke-linecap="round"/>
 <path d="M846 40V498" stroke="#2b3a52"/>
 <text x="886" y="52" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">ML rating adds real signal</text>
 <text x="886" y="82" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">AUC for beating the closing price,</text>
@@ -67,11 +67,11 @@
 <text x="1119" y="496" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="middle" letter-spacing="0">0.7</text>
 <path d="M1236.0 164V470" stroke="#243047"/>
 <text x="1236" y="496" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="middle" letter-spacing="0">0.8</text>
-<path d="M886 218H1155.0a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H886z" fill="#338ced"/>
+<path d="M886 218H1145.7a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H886z" fill="#338ced"/>
 <text x="888" y="206" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">Gradient boosting</text>
-<text x="1169" y="237" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">0.734</text>
-<path d="M886 330H1016.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H886z" fill="#5d7391"/>
+<text x="1160" y="237" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">0.726</text>
+<path d="M886 330H1008.0a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H886z" fill="#5d7391"/>
 <text x="888" y="318" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#eef3fa" text-anchor="start" letter-spacing="0">Sorting by expected value</text>
-<text x="1030" y="349" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">0.615</text>
+<text x="1022" y="349" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#eef3fa" text-anchor="start" letter-spacing="0">0.608</text>
 <text x="894" y="458" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b3c8" text-anchor="start" letter-spacing="0">0.5 = chance</text>
 </svg>

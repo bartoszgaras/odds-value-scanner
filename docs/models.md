@@ -21,17 +21,17 @@ Reference implementations: [evaluation.py](../odds_value/evaluation.py)
 
 | Model | Task | Method | Performance | Status |
 |---|---|---|---|---|
-| **Bet rating** | probability that a price beats the closing line | gradient boosting, 18 features | AUC 0.740 on 63,000 bets; 0.734 on higher-value bets against 0.615 for the baseline | in production, scales the stake |
+| **Bet rating** | probability that a price beats the closing line | gradient boosting, 18 features | AUC 0.737 on 66,000 bets; 0.726 on higher-value bets against 0.608 for the baseline | in production, scales the stake |
 | **Refined fair price** | true outcome probability | logit-space blend | log loss 0.6465 → 0.6383 on new data, calibration below | in production |
-| **Closing price forecast** | movement of the fair price until kick-off | gradient boosting regression on logits, 39 features | AUC 0.770 against 0.711 for the refined price and 0.658 for the permutation control | shadow mode |
-| **Edge durability** | will the edge survive the next hour? | gradient boosting | AUC 0.78 against 0.66 for a lookup-table baseline | shadow mode |
+| **Closing price forecast** | movement of the fair price until kick-off | gradient boosting regression on logits, 39 features | AUC 0.765 against 0.701 for the refined price and 0.647 for the permutation control | shadow mode |
+| **Edge durability** | will the edge survive the next hour? | gradient boosting | AUC 0.78 against 0.65 for a lookup-table baseline | shadow mode |
 | **Team statistics** | distribution of corners, shots, fouls and cards | Poisson regression with a purpose-built IRLS solver, time-decayed team strength, 80,433 fixtures | 3 to 19% more accurate than the league average | research complete, market prices preferred for live use |
 
 ## Calibration
 
 ![Predicted against realised return](../assets/results.svg)
 
-The left panel compares the edge predicted at detection with the return before tax on 22,915 settled bets from the journal. The prediction lies within the 90% interval in all six groups. The refined price needs both sides of a market, so one-sided player props are outside its scope and not included.
+The left panel compares the edge predicted at detection with the return before tax on 23,331 settled bets from the journal. The prediction lies within the 90% interval in all six groups. The refined price needs both sides of a market, so one-sided player props are outside its scope and not included.
 
 ## Evidence-driven decisions
 
