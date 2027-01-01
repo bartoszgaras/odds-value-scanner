@@ -92,7 +92,7 @@ Full history: [CHANGELOG.md](CHANGELOG.md)
 | **Reliability and DevOps** | Linux, systemd, automatic failover, off-site backups, watchdogs, staged checksum-verified releases |
 | **Automation** | self-updating documentation: metrics exported nightly from production, text and SVG figures rebuilt from templates, published only after tests and content checks pass |
 | **Visualisation** | hand-written SVG chart generator and an interactive Canvas demo, both without external libraries |
-| **Quality assurance** | 121 test scripts with more than 1,600 checks, CI with GitHub Actions, daily data-coverage monitoring |
+| **Quality assurance** | 121 test scripts with more than 1,700 checks, CI with GitHub Actions, daily data-coverage monitoring |
 
 ## Run it
 
