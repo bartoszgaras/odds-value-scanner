@@ -13,12 +13,12 @@ A production system that ingests live odds from **15 sources**, reconstructs the
 
 This repository presents the design, the methodology and a self-contained extract of the core algorithms, runnable on simulated data. The production codebase (about 16,000 lines of Python) is private.
 
-> **Live metrics.** Sample sizes, results and charts on this page are regenerated automatically from production data. Last refresh: **31 December 2026**, production release **1.0.37**.
+> **Live metrics.** Sample sizes, results and charts on this page are regenerated automatically from production data. Last refresh: **1 January 2027**, production release **1.0.37**.
 
 ## Highlights
 
 - **Asynchronous streaming pipeline.** Concurrent collectors over REST, gRPC-web and WebSocket feed one event loop, with adaptive throttling per source and a scheduler that spends the request budget where value historically appears.
-- **Calibrated probabilities.** Across 23,331 logged bets, the predicted edge falls inside the 90% confidence interval of the realised return in all six groups.
+- **Calibrated probabilities.** Across 23,596 logged bets, the predicted edge falls inside the 90% confidence interval of the realised return in all six groups.
 - **Machine learning with production-grade governance.** Gradient-boosted models with walk-forward validation, cluster bootstrap, permutation controls and automatic champion / challenger promotion.
 - **High availability.** Incremental database replication every 5 minutes, automatic failover to a standby server, off-site backups and independent watchdogs.
 - **Engineered for speed.** Profiling and targeted optimisation made the critical paths 3 to 46 times faster.
@@ -61,8 +61,8 @@ p_i = o_i^{-k}, \qquad \sum_i p_i = 1
 
 <p align="center"><img src="assets/results.svg" alt="Predicted against realised return for six groups of bets, and AUC of the machine learning rating: 0.726 against 0.608" width="100%"></p>
 
-- Bets with a predicted edge of 7 to 13% returned **+10.2%** before tax (3,764 logged bets, 90% CI +6% to +15%). The 1,294 bets logged after the pricing formula was frozen returned **+7.8%** (90% CI +1% to +16%).
-- Live alerts beat the closing price by **+1.7% on average after a turnover tax of up to 12%** (144 alerts, sample still growing).
+- Bets with a predicted edge of 7 to 13% returned **+10.8%** before tax (3,815 logged bets, 90% CI +6% to +16%). The 1,345 bets logged after the pricing formula was frozen returned **+9.5%** (90% CI +2% to +17%).
+- Live alerts beat the closing price by **+2.1% on average after a turnover tax of up to 12%** (145 alerts, sample still growing).
 - The ML rating lifts AUC from 0.608 to **0.726** on the bets that matter most.
 
 <p align="center"><img src="assets/performance.svg" alt="Performance work: database write 4.6 to 0.1 ms, model inference 89 to 4 ms, market evaluation 15.7 to 5.1 s" width="100%"></p>
@@ -87,7 +87,7 @@ Full history: [CHANGELOG.md](CHANGELOG.md)
 | **Statistics** | cluster bootstrap, permutation tests, calibration analysis, closing line value, fractional Kelly |
 | **Machine learning** | gradient boosting, feature engineering, walk-forward validation, leakage control, shadow deployment, champion / challenger |
 | **Entity resolution** | Unicode normalisation, fuzzy string matching, one-to-one assignment, mirrored-record detection |
-| **Data engineering** | point-in-time feature snapshots, 3.7 million recorded price changes, SQLite in WAL mode, delta replication of live databases |
+| **Data engineering** | point-in-time feature snapshots, 3.8 million recorded price changes, SQLite in WAL mode, delta replication of live databases |
 | **Performance** | profiling, memoisation, thread-pool control for inference, request scheduling driven by historical yield |
 | **Reliability and DevOps** | Linux, systemd, automatic failover, off-site backups, watchdogs, staged checksum-verified releases |
 | **Automation** | self-updating documentation: metrics exported nightly from production, text and SVG figures rebuilt from templates, published only after tests and content checks pass |
