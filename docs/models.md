@@ -31,7 +31,7 @@ Reference implementations: [evaluation.py](../odds_value/evaluation.py)
 
 ![Predicted against realised return](../assets/results.svg)
 
-The left panel compares the edge predicted at detection with the return before tax on 23,596 settled bets from the journal. The prediction lies within the 90% interval in all six groups. The refined price needs both sides of a market, so one-sided player props are outside its scope and not included.
+The left panel compares the edge predicted at detection with the return before tax on 24,002 settled bets from the journal. The prediction lies within the 90% interval in all six groups. The refined price needs both sides of a market, so one-sided player props are outside its scope and not included.
 
 ## Evidence-driven decisions
 
